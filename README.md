@@ -70,7 +70,7 @@ node scripts/audit-i18n.js
    - **Once installed, you can turn Wi-Fi ADB debugging OFF permanently.** NoiseMax runs natively on the Chromecast and communicates over regular local Wi-Fi.
 2. Open **Audio Sync** once on the TV to start the background service (it auto-starts on future reboots).
 3. **Important PCM / Stereo Tip**: In **Google TV Settings → Display & Sound → Advanced sound settings → Format selection**, set Surround Sound to **Never** (Stereo / PCM). Apps that output raw Dolby Digital / AC3 bitstream passthrough bypass Android's mixer DSP until PCM output is selected.
-4. Install `NoiseMax-Mobile-v1.0.1.apk` on your Android phone on the same Wi-Fi network—it discovers your Chromecasts automatically via mDNS and remembers the last one you configured.
+4. Install `NoiseMax-Mobile-v1.0.2.apk` on your Android phone on the same Wi-Fi network—it discovers your Chromecasts automatically via mDNS and remembers the last one you configured.
 
 ## License
 
