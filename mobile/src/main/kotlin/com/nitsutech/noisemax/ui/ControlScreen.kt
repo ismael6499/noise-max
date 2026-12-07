@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,6 +44,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -84,7 +87,14 @@ fun ControlScreen(
         )
 
         if (uiState.savedTvs.isNotEmpty()) {
+            val switcherState = rememberLazyListState()
+            LaunchedEffect(uiState.activeTvId) {
+                if (uiState.savedTvs.isNotEmpty()) {
+                    switcherState.animateScrollToItem(0)
+                }
+            }
             LazyRow(
+                state = switcherState,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -320,14 +330,15 @@ fun ControlScreen(
                                 enabled = uiState.activeTv != null,
                                 modifier = Modifier.weight(1f),
                                 shape = RoundedCornerShape(12.dp),
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                             ) {
                                 Icon(
                                     Icons.AutoMirrored.Rounded.VolumeDown,
                                     contentDescription = null,
-                                    modifier = Modifier.size(18.dp),
+                                    modifier = Modifier.size(16.dp),
                                 )
                                 Spacer(modifier = Modifier.size(4.dp))
-                                Text(label, maxLines = 1)
+                                Text(label, maxLines = 1, style = MaterialTheme.typography.labelLarge)
                             }
                         }
                     }
@@ -465,8 +476,13 @@ private fun ConnectionHeaderPill(
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f),
             )
+            val actionLabel = if (active != null && uiState.connectionState != ConnectionState.OFFLINE) {
+                stringResource(R.string.conn_switch_btn)
+            } else {
+                stringResource(R.string.conn_connect_btn)
+            }
             Text(
-                text = stringResource(R.string.conn_connect_btn),
+                text = actionLabel,
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )

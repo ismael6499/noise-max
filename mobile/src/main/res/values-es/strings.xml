@@ -11,6 +11,7 @@
     <string name="conn_syncing">%1$s · Sincronizando…</string>
     <string name="conn_connected_to">%1$s (%2$s)</string>
     <string name="conn_connect_btn">Conectar</string>
+    <string name="conn_switch_btn">Cambiar</string>
     <string name="conn_manual_title">Chromecasts y TVs</string>
     <string name="conn_saved_section">Chromecasts guardados</string>
     <string name="conn_discovered_section">Encontrados en Wi-Fi</string>
@@ -56,10 +57,10 @@
     <string name="ramp_5m">5 min</string>
 
     <string name="presets_title">Niveles rápidos discretos</string>
-    <string name="preset_soft">Suave · 81% (-3 dB)</string>
-    <string name="preset_medium">Medio · 66% (-6 dB)</string>
-    <string name="preset_quiet">Bajo · 50% (-10 dB)</string>
-    <string name="preset_whisper">Susurro · 35% (-15 dB)</string>
+    <string name="preset_soft">Suave · 81% (-3dB)</string>
+    <string name="preset_medium">Medio · 66% (-6dB)</string>
+    <string name="preset_quiet">Bajo · 50% (-10dB)</string>
+    <string name="preset_whisper">Susurro · 35% (-15dB)</string>
 
     <string name="slider_title">Nivel fino de volumen</string>
     <string name="slider_min_label">Mín (-30 dB)</string>

@@ -11,6 +11,7 @@
     <string name="conn_syncing">%1$s · Syncing…</string>
     <string name="conn_connected_to">%1$s (%2$s)</string>
     <string name="conn_connect_btn">Connect</string>
+    <string name="conn_switch_btn">Switch</string>
     <string name="conn_manual_title">Chromecasts &amp; TVs</string>
     <string name="conn_saved_section">Saved Chromecasts</string>
     <string name="conn_discovered_section">Discovered on Wi-Fi</string>
@@ -56,10 +57,10 @@
     <string name="ramp_5m">5 min</string>
 
     <string name="presets_title">Stealth Quick Presets</string>
-    <string name="preset_soft">Soft · 81% (-3 dB)</string>
-    <string name="preset_medium">Medium · 66% (-6 dB)</string>
-    <string name="preset_quiet">Quiet · 50% (-10 dB)</string>
-    <string name="preset_whisper">Whisper · 35% (-15 dB)</string>
+    <string name="preset_soft">Soft · 81% (-3dB)</string>
+    <string name="preset_medium">Medium · 66% (-6dB)</string>
+    <string name="preset_quiet">Quiet · 50% (-10dB)</string>
+    <string name="preset_whisper">Whisper · 35% (-15dB)</string>
 
     <string name="slider_title">Fine Volume Level</string>
     <string name="slider_min_label">Min (-30 dB)</string>
