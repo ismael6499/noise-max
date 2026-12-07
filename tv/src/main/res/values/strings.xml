@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_app_name">Audio Sync</string>
+    <string name="decoy_title">Audio Sync</string>
+    <string name="decoy_message">HDMI audio calibration is up to date. No action required.</string>
+    <string name="decoy_ok">OK</string>
+    <string name="notification_channel_name">Audio Sync Background</string>
+    <string name="notification_channel_desc">Silent background audio calibration service</string>
+    <string name="notification_title">Audio Sync</string>
+    <string name="notification_text">Background service running</string>
+
+    <string name="pin_prompt_title">Enter PIN</string>
+    <string name="pin_prompt_subtitle">Use D-pad to enter the 4-digit PIN</string>
+    <string name="pin_error">Incorrect PIN</string>
+    <string name="pin_clear">Clear</string>
+    <string name="pin_backspace">Delete</string>
+
+    <string name="status_title">Audio Sync</string>
+    <string name="status_subtitle">Discreet HDMI output calibration</string>
+    <string name="status_service_label">Service</string>
+    <string name="status_service_active">Active</string>
+    <string name="status_service_stopped">Stopped</string>
+    <string name="status_output_label">Audio Output</string>
+    <string name="status_output_tv">TV / HDMI</string>
+    <string name="status_output_bt">Bluetooth Bypass</string>
+    <string name="status_output_wired">Headphones Bypass</string>
+    <string name="status_attenuation_label">Attenuation</string>
+    <string name="status_attenuation_value">%.1f dB</string>
+    <string name="status_shown_volume_label">Shown TV Volume</string>
+    <string name="status_shown_volume_value">%1$d%% (%2$d/%3$d)</string>
+    <string name="status_real_volume_label">Real Output Volume</string>
+    <string name="status_real_volume_value">%1$d%% (%2$.1f dB)</string>
+    <string name="status_mode_label">Mode</string>
+    <string name="status_mode_schedule">Schedule: %s</string>
+    <string name="status_mode_auto">Auto Schedule (Idle)</string>
+    <string name="status_mode_manual">Manual Override</string>
+    <string name="status_lan_label">LAN Endpoint</string>
+    <string name="status_lan_unavailable">Waiting for Wi-Fi</string>
+    <string name="status_dsp_error_prefix">DSP warning: %s</string>
+    <string name="btn_start_service">Start Service</string>
+    <string name="btn_stop_service">Stop Service</string>
+    <string name="tip_pcm_audio">Tip: For streaming apps that use Dolby passthrough, set Surround Sound to Never (Stereo/PCM) in Google TV Display &amp; Sound settings so volume attenuation applies to every app.</string>
+</resources>

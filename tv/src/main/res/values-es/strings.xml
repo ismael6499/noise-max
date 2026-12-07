@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_app_name">Audio Sync</string>
+    <string name="decoy_title">Audio Sync</string>
+    <string name="decoy_message">La calibración de audio HDMI está actualizada. No se requiere ninguna acción.</string>
+    <string name="decoy_ok">Aceptar</string>
+    <string name="notification_channel_name">Audio Sync en segundo plano</string>
+    <string name="notification_channel_desc">Servicio silencioso de calibración de audio</string>
+    <string name="notification_title">Audio Sync</string>
+    <string name="notification_text">Servicio activo en segundo plano</string>
+
+    <string name="pin_prompt_title">Ingresá el PIN</string>
+    <string name="pin_prompt_subtitle">Usá el control para ingresar el PIN de 4 dígitos</string>
+    <string name="pin_error">PIN incorrecto</string>
+    <string name="pin_clear">Limpiar</string>
+    <string name="pin_backspace">Borrar</string>
+
+    <string name="status_title">Audio Sync</string>
+    <string name="status_subtitle">Calibración discreta de salida HDMI</string>
+    <string name="status_service_label">Servicio</string>
+    <string name="status_service_active">Activo</string>
+    <string name="status_service_stopped">Detenido</string>
+    <string name="status_output_label">Salida de audio</string>
+    <string name="status_output_tv">TV / HDMI</string>
+    <string name="status_output_bt">Bypass Bluetooth</string>
+    <string name="status_output_wired">Bypass Auriculares</string>
+    <string name="status_attenuation_label">Atenuación</string>
+    <string name="status_attenuation_value">%.1f dB</string>
+    <string name="status_shown_volume_label">Volumen mostrado en TV</string>
+    <string name="status_shown_volume_value">%1$d%% (%2$d/%3$d)</string>
+    <string name="status_real_volume_label">Volumen real que suena</string>
+    <string name="status_real_volume_value">%1$d%% (%2$.1f dB)</string>
+    <string name="status_mode_label">Modo</string>
+    <string name="status_mode_schedule">Horario: %s</string>
+    <string name="status_mode_auto">Horario automático (Sin límite)</string>
+    <string name="status_mode_manual">Control manual</string>
+    <string name="status_lan_label">Dirección LAN</string>
+    <string name="status_lan_unavailable">Esperando Wi-Fi</string>
+    <string name="status_dsp_error_prefix">Aviso DSP: %s</string>
+    <string name="btn_start_service">Iniciar servicio</string>
+    <string name="btn_stop_service">Detener servicio</string>
+    <string name="tip_pcm_audio">Consejo: Para apps que usan Dolby passthrough, configurá Sonido envolvente en Nunca (Estéreo/PCM) en los ajustes de Pantalla y sonido de Google TV para que funcione en todas las apps.</string>
+</resources>

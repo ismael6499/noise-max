@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NoiseMax</string>
+
+    <string name="tab_control">Control</string>
+    <string name="tab_schedules">Horarios</string>
+    <string name="tab_settings">Ajustes</string>
+
+    <string name="conn_not_connected">Sin conexión</string>
+    <string name="conn_searching">Buscando Chromecast…</string>
+    <string name="conn_syncing">%1$s · Sincronizando…</string>
+    <string name="conn_connected_to">%1$s (%2$s)</string>
+    <string name="conn_connect_btn">Conectar</string>
+    <string name="conn_manual_title">Chromecasts y TVs</string>
+    <string name="conn_saved_section">Chromecasts guardados</string>
+    <string name="conn_discovered_section">Encontrados en Wi-Fi</string>
+    <string name="conn_none_found">No se encontró ningún TV automáticamente.</string>
+    <string name="conn_manual_section">Agregar manual (IP y puerto)</string>
+    <string name="conn_alias_label">Nombre (opcional)</string>
+    <string name="conn_alias_hint">TV del Living</string>
+    <string name="conn_host_label">Dirección IP del TV</string>
+    <string name="conn_host_hint">192.0.2.50</string>
+    <string name="conn_port_label">Puerto</string>
+    <string name="conn_rescan">Reescanear</string>
+    <string name="conn_active_badge">Activo</string>
+    <string name="conn_saved_badge">Guardado</string>
+    <string name="conn_remove_tv">Quitar TV</string>
+    <string name="tv_switcher_add">Agregar TV</string>
+    <string name="conn_pin_title">PIN del TV requerido</string>
+    <string name="conn_pin_desc">Ingresá el PIN configurado en tu TV para desbloquear el control.</string>
+    <string name="conn_pin_label">PIN</string>
+
+    <string name="volume_shown_tv_label">Lo que muestra la TV</string>
+    <string name="volume_real_label">Volumen real que suena</string>
+    <string name="volume_percent_steps">%1$d%% (%2$d/%3$d)</string>
+    <string name="volume_real_detail">%1$d%% (%2$.1f dB)</string>
+
+    <string name="status_effective_label">Comparación de volumen</string>
+    <string name="status_db_format">%1$.1f dB</string>
+    <string name="status_target_format">Objetivo: %1$d%% (%2$.1f dB)</string>
+    <string name="status_ramping_format">Bajando suave (%1$ds restantes)</string>
+    <string name="status_output_tv">TV / HDMI Activo</string>
+    <string name="status_output_bt">Bypass Bluetooth</string>
+    <string name="status_output_wired">Bypass Auriculares</string>
+    <string name="status_mode_manual">Control manual</string>
+    <string name="status_mode_schedule">Horario: %1$s</string>
+    <string name="status_mode_auto_idle">Horario automático (Inactivo)</string>
+    <string name="status_service_paused">Servicio en TV pausado</string>
+    <string name="status_dsp_warning">Aviso DSP: %1$s</string>
+
+    <string name="ramp_title">Transición suave</string>
+    <string name="ramp_instant">Inmediato</string>
+    <string name="ramp_30s">30s</string>
+    <string name="ramp_60s">60s</string>
+    <string name="ramp_2m">2 min</string>
+    <string name="ramp_5m">5 min</string>
+
+    <string name="presets_title">Niveles rápidos discretos</string>
+    <string name="preset_soft">Suave · 81% (-3 dB)</string>
+    <string name="preset_medium">Medio · 66% (-6 dB)</string>
+    <string name="preset_quiet">Bajo · 50% (-10 dB)</string>
+    <string name="preset_whisper">Susurro · 35% (-15 dB)</string>
+
+    <string name="slider_title">Nivel fino de volumen</string>
+    <string name="slider_min_label">Mín (-30 dB)</string>
+    <string name="slider_max_label">Máx (0 dB)</string>
+    <string name="slider_apply">Aplicar suave · %1$d%% (%2$.0f dB)</string>
+
+    <string name="restore_soft_btn">Restaurar suave (100%)</string>
+    <string name="restore_schedule_btn">Volver al horario</string>
+
+    <string name="schedules_empty_title">Sin horarios todavía</string>
+    <string name="schedules_empty_desc">Creá reglas horarias para que la TV baje sola de noche.</string>
+    <string name="schedules_add">Agregar horario</string>
+    <string name="schedule_edit_title">Editar horario</string>
+    <string name="schedule_new_title">Nuevo horario</string>
+    <string name="schedule_name_label">Nombre de la regla</string>
+    <string name="schedule_default_name">Límite nocturno</string>
+    <string name="schedule_start_label">Hora inicio</string>
+    <string name="schedule_end_label">Hora fin</string>
+    <string name="schedule_days_label">Días</string>
+    <string name="schedule_level_label">Nivel real: %1$d%% (%2$.0f dB)</string>
+    <string name="schedule_transition_label">Duración de transición</string>
+    <string name="schedule_active_badge">Activo ahora</string>
+    <string name="schedule_summary_format">%1$s – %2$s · %3$.0f dB · transición %4$s</string>
+    <string name="schedule_delete">Eliminar</string>
+
+    <string name="day_mon">L</string>
+    <string name="day_tue">M</string>
+    <string name="day_wed">X</string>
+    <string name="day_thu">J</string>
+    <string name="day_fri">V</string>
+    <string name="day_sat">S</string>
+    <string name="day_sun">D</string>
+
+    <string name="settings_connection_section">Conexión con TV</string>
+    <string name="settings_saved_count">%1$d TVs guardados</string>
+    <string name="settings_manage_tvs">Administrar Chromecasts</string>
+    <string name="settings_change_tv">Cambiar TV / IP</string>
+    <string name="settings_behavior_section">Comportamiento en TV</string>
+    <string name="settings_service_enabled">Habilitar servicio de atenuación</string>
+    <string name="settings_service_enabled_desc">Interruptor general del límite DSP en el TV</string>
+    <string name="settings_bt_bypass">Bypass con Bluetooth / Auriculares</string>
+    <string name="settings_bt_bypass_desc">Restaurar el volumen completo al instante si conectan auriculares</string>
+    <string name="settings_pin_label">PIN de acceso en TV (opcional)</string>
+    <string name="settings_pin_hint">Dejar vacío para desactivar</string>
+    <string name="settings_device_name_label">Nombre del TV</string>
+    <string name="settings_save">Guardar ajustes</string>
+    <string name="settings_saved_msg">Ajustes guardados en el TV</string>
+
+    <string name="guide_title">Guía de configuración en Chromecast</string>
+    <string name="guide_step_1">1. Instalá el APK de Audio Sync TV una sola vez (por ADB o con Send Files to TV). Apenas termina de instalarse podés apagar la depuración ADB Wi-Fi para siempre; la app funciona por Wi-Fi normal.</string>
+    <string name="guide_step_2">2. Abrí Audio Sync una vez en el TV para iniciar el servicio en segundo plano (después arranca solo cada vez que prendés el Chromecast).</string>
+    <string name="guide_step_3">3. En Ajustes de Pantalla y sonido de Google TV, poné Sonido envolvente en Nunca (Estéreo/PCM) para que ninguna app saltee el límite con Dolby passthrough.</string>
+
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_ok">Aceptar</string>
+    <string name="action_refresh">Actualizar</string>
+    <string name="error_unreachable">No se puede conectar al TV. Revisá el Wi-Fi y la IP.</string>
+</resources>
