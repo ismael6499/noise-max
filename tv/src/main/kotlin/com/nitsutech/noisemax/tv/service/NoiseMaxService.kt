@@ -15,6 +15,7 @@ import android.os.Build
 import android.os.IBinder
 import com.nitsutech.noisemax.shared.AttenuateRequest
 import com.nitsutech.noisemax.shared.ControlMode
+import com.nitsutech.noisemax.shared.DailyResetEvaluator
 import com.nitsutech.noisemax.shared.GainRampEngine
 import com.nitsutech.noisemax.shared.OutputMode
 import com.nitsutech.noisemax.shared.ScheduleEvaluator
@@ -72,6 +73,8 @@ class NoiseMaxService : Service() {
     private var lastAppliedScheduleId: String? = null
     private var activeScheduleId: String? = null
     private var activeScheduleName: String? = null
+    private var lastDailyResetDate: String? = null
+    private var suppressedScheduleId: String? = null
     private var wasBypassed = false
     private var bypassExitTimeMs = 0L
 
@@ -87,6 +90,8 @@ class NoiseMaxService : Service() {
             settings = prefsStore.loadSettings()
             schedules = prefsStore.loadSchedules()
             controlMode = prefsStore.loadControlMode()
+            lastDailyResetDate = prefsStore.loadLastDailyResetDate()
+            suppressedScheduleId = prefsStore.loadSuppressedScheduleId()
             if (controlMode == ControlMode.MANUAL_OVERRIDE) {
                 rampEngine.setTarget(prefsStore.loadManualTargetDb(), 0, System.currentTimeMillis())
             }
@@ -175,6 +180,8 @@ class NoiseMaxService : Service() {
     private fun handleAttenuateRequest(req: AttenuateRequest): TvStatus {
         val now = System.currentTimeMillis()
         synchronized(lock) {
+            suppressedScheduleId = null
+            prefsStore.saveSuppressedScheduleId(null)
             controlMode = req.mode
             prefsStore.saveControlMode(controlMode)
             if (controlMode == ControlMode.MANUAL_OVERRIDE) {
@@ -197,6 +204,8 @@ class NoiseMaxService : Service() {
             schedules = updated
             prefsStore.saveSchedules(updated)
             lastAppliedScheduleId = null
+            suppressedScheduleId = null
+            prefsStore.saveSuppressedScheduleId(null)
         }
         evaluateAndTick(forceScheduleCheck = true)
         return updated
@@ -207,12 +216,24 @@ class NoiseMaxService : Service() {
             pin = updated.pin.trim().take(8),
             deviceName = updated.deviceName.trim().ifBlank { "Chromecast TV" },
             defaultRampSeconds = updated.defaultRampSeconds.coerceIn(0, 600),
+            dailyResetMinute = updated.dailyResetMinute.coerceIn(0, 1439),
         )
         val nameChanged: Boolean
         synchronized(lock) {
+            val prevResetMinute = settings.dailyResetMinute
+            val prevResetEnabled = settings.dailyResetEnabled
             nameChanged = settings.deviceName != cleaned.deviceName
             settings = cleaned
             prefsStore.saveSettings(cleaned)
+
+            if (cleaned.dailyResetEnabled && (!prevResetEnabled || cleaned.dailyResetMinute != prevResetMinute)) {
+                val cal = Calendar.getInstance()
+                val minuteNow = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
+                if (cleaned.dailyResetMinute > minuteNow) {
+                    lastDailyResetDate = null
+                    prefsStore.saveLastDailyResetDate(null)
+                }
+            }
         }
         if (nameChanged) {
             val port = apiServer?.boundPort
@@ -256,28 +277,65 @@ class NoiseMaxService : Service() {
                 return false
             }
 
-            if (controlMode == ControlMode.AUTO_SCHEDULE && forceScheduleCheck) {
+            if (forceScheduleCheck) {
                 val cal = Calendar.getInstance()
                 val rawDay = cal.get(Calendar.DAY_OF_WEEK)
                 val isoDay = if (rawDay == Calendar.SUNDAY) 7 else rawDay - 1
                 val minuteOfDay = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
-                val match = ScheduleEvaluator.evaluate(schedules, isoDay, minuteOfDay)
+                val today = "%04d-%02d-%02d".format(
+                    cal.get(Calendar.YEAR),
+                    cal.get(Calendar.MONTH) + 1,
+                    cal.get(Calendar.DAY_OF_MONTH),
+                )
 
-                if (match != null) {
-                    activeScheduleId = match.rule.id
-                    activeScheduleName = match.rule.name
-                    if (lastAppliedScheduleId != match.rule.id ||
-                        kotlin.math.abs(rampEngine.sample(now).targetDb - match.rule.targetDb) > 0.05f
-                    ) {
-                        rampEngine.setTarget(match.rule.targetDb, match.rule.transitionSeconds, now)
-                        lastAppliedScheduleId = match.rule.id
-                    }
-                } else {
+                if (DailyResetEvaluator.shouldReset(
+                        enabled = settings.dailyResetEnabled,
+                        resetMinute = settings.dailyResetMinute,
+                        lastResetDate = lastDailyResetDate,
+                        currentDate = today,
+                        currentMinuteOfDay = minuteOfDay,
+                    )
+                ) {
+                    lastDailyResetDate = today
+                    prefsStore.saveLastDailyResetDate(today)
+                    controlMode = ControlMode.AUTO_SCHEDULE
+                    prefsStore.saveControlMode(ControlMode.AUTO_SCHEDULE)
+                    prefsStore.saveManualTargetDb(0.0f)
+                    lastAppliedScheduleId = null
                     activeScheduleId = null
                     activeScheduleName = null
-                    if (lastAppliedScheduleId != null || kotlin.math.abs(rampEngine.sample(now).targetDb) > 0.05f) {
-                        rampEngine.setTarget(0.0f, settings.defaultRampSeconds, now)
-                        lastAppliedScheduleId = null
+                    val currentMatch = ScheduleEvaluator.evaluate(schedules, isoDay, minuteOfDay)
+                    suppressedScheduleId = currentMatch?.rule?.id
+                    prefsStore.saveSuppressedScheduleId(suppressedScheduleId)
+                    val resetRamp = if (settings.dailyResetInstant) 0 else settings.defaultRampSeconds
+                    rampEngine.setTarget(0.0f, resetRamp, now)
+                }
+
+                if (controlMode == ControlMode.AUTO_SCHEDULE) {
+                    val rawMatch = ScheduleEvaluator.evaluate(schedules, isoDay, minuteOfDay)
+                    if (rawMatch == null && suppressedScheduleId != null) {
+                        suppressedScheduleId = null
+                        prefsStore.saveSuppressedScheduleId(null)
+                    }
+                    val match = if (rawMatch != null && rawMatch.rule.id == suppressedScheduleId) null else rawMatch
+
+                    if (match != null) {
+                        activeScheduleId = match.rule.id
+                        activeScheduleName = match.rule.name
+                        if (lastAppliedScheduleId != match.rule.id ||
+                            kotlin.math.abs(rampEngine.sample(now).targetDb - match.rule.targetDb) > 0.05f
+                        ) {
+                            rampEngine.setTarget(match.rule.targetDb, match.rule.transitionSeconds, now)
+                            lastAppliedScheduleId = match.rule.id
+                        }
+                    } else {
+                        activeScheduleId = null
+                        activeScheduleName = null
+                        if (lastAppliedScheduleId != null || kotlin.math.abs(rampEngine.sample(now).targetDb) > 0.05f) {
+                            val exitRamp = if (settings.dailyResetEnabled && suppressedScheduleId != null) 0 else settings.defaultRampSeconds
+                            rampEngine.setTarget(0.0f, exitRamp, now)
+                            lastAppliedScheduleId = null
+                        }
                     }
                 }
             }

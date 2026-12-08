@@ -74,11 +74,25 @@ class TvPreferencesStore(context: Context) {
         prefs.edit().putFloat(KEY_MANUAL_DB, db).apply()
     }
 
+    fun loadLastDailyResetDate(): String? = prefs.getString(KEY_LAST_DAILY_RESET_DATE, null)
+
+    fun saveLastDailyResetDate(date: String?) {
+        prefs.edit().putString(KEY_LAST_DAILY_RESET_DATE, date).apply()
+    }
+
+    fun loadSuppressedScheduleId(): String? = prefs.getString(KEY_SUPPRESSED_SCHEDULE_ID, null)
+
+    fun saveSuppressedScheduleId(id: String?) {
+        prefs.edit().putString(KEY_SUPPRESSED_SCHEDULE_ID, id).apply()
+    }
+
     companion object {
         private const val PREFS_NAME = "noisemax_tv_prefs"
         private const val KEY_SETTINGS = "tv_settings"
         private const val KEY_SCHEDULES = "tv_schedules"
         private const val KEY_CONTROL_MODE = "control_mode"
         private const val KEY_MANUAL_DB = "manual_db"
+        private const val KEY_LAST_DAILY_RESET_DATE = "last_daily_reset_date"
+        private const val KEY_SUPPRESSED_SCHEDULE_ID = "suppressed_schedule_id"
     }
 }

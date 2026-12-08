@@ -1,5 +1,6 @@
 package com.nitsutech.noisemax.ui
 
+import android.app.TimePickerDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,6 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -21,11 +23,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -40,11 +44,15 @@ fun SettingsScreen(
     onOpenConnectDialog: () -> Unit,
     onSaveSettings: (TvSettings, String) -> Unit,
 ) {
+    val context = LocalContext.current
     val remoteSettings = uiState.settings ?: TvSettings()
     var serviceEnabled by remember(remoteSettings) { mutableStateOf(remoteSettings.serviceEnabled) }
     var bypassBt by remember(remoteSettings) { mutableStateOf(remoteSettings.bypassOnBluetooth) }
     var pin by remember(remoteSettings) { mutableStateOf(remoteSettings.pin) }
     var deviceName by remember(remoteSettings) { mutableStateOf(remoteSettings.deviceName) }
+    var dailyResetEnabled by remember(remoteSettings) { mutableStateOf(remoteSettings.dailyResetEnabled) }
+    var dailyResetMinute by remember(remoteSettings) { mutableIntStateOf(remoteSettings.dailyResetMinute) }
+    var dailyResetInstant by remember(remoteSettings) { mutableStateOf(remoteSettings.dailyResetInstant) }
 
     LaunchedEffect(uiState.settings) {
         uiState.settings?.let {
@@ -52,6 +60,9 @@ fun SettingsScreen(
             bypassBt = it.bypassOnBluetooth
             pin = it.pin
             deviceName = it.deviceName
+            dailyResetEnabled = it.dailyResetEnabled
+            dailyResetMinute = it.dailyResetMinute
+            dailyResetInstant = it.dailyResetInstant
         }
     }
 
@@ -131,6 +142,61 @@ fun SettingsScreen(
                     onCheckedChange = { bypassBt = it },
                 )
 
+                HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+
+                Text(
+                    text = stringResource(R.string.settings_daily_reset_section),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                )
+
+                ToggleSettingRow(
+                    title = stringResource(R.string.settings_daily_reset_enabled),
+                    subtitle = stringResource(R.string.settings_daily_reset_enabled_desc),
+                    checked = dailyResetEnabled,
+                    enabled = uiState.activeTv != null,
+                    onCheckedChange = { dailyResetEnabled = it },
+                )
+
+                if (dailyResetEnabled) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.settings_daily_reset_time),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium,
+                        )
+                        OutlinedButton(
+                            enabled = uiState.activeTv != null,
+                            onClick = {
+                                TimePickerDialog(
+                                    context,
+                                    { _, h, m -> dailyResetMinute = h * 60 + m },
+                                    dailyResetMinute / 60,
+                                    dailyResetMinute % 60,
+                                    true,
+                                ).show()
+                            },
+                            shape = RoundedCornerShape(10.dp),
+                        ) {
+                            Text(formatTime(dailyResetMinute), fontWeight = FontWeight.Bold)
+                        }
+                    }
+
+                    ToggleSettingRow(
+                        title = stringResource(R.string.settings_daily_reset_instant),
+                        subtitle = stringResource(R.string.settings_daily_reset_instant_desc),
+                        checked = dailyResetInstant,
+                        enabled = uiState.activeTv != null,
+                        onCheckedChange = { dailyResetInstant = it },
+                    )
+                }
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+
                 OutlinedTextField(
                     value = deviceName,
                     onValueChange = { deviceName = it },
@@ -159,6 +225,9 @@ fun SettingsScreen(
                                 bypassOnBluetooth = bypassBt,
                                 pin = pin,
                                 deviceName = deviceName,
+                                dailyResetEnabled = dailyResetEnabled,
+                                dailyResetMinute = dailyResetMinute,
+                                dailyResetInstant = dailyResetInstant,
                             ),
                             savedMessage,
                         )
@@ -233,4 +302,9 @@ private fun ToggleSettingRow(
             enabled = enabled,
         )
     }
+}
+
+private fun formatTime(totalMinutes: Int): String {
+    val safe = totalMinutes.coerceIn(0, 1439)
+    return "%02d:%02d".format(safe / 60, safe % 60)
 }

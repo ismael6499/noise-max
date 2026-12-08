@@ -9,7 +9,8 @@ object Constants {
     const val MIN_ATTENUATION_DB = -30.0f
     const val MAX_ATTENUATION_DB = 0.0f
     const val HEADER_PIN = "X-NoiseMax-Pin"
-    const val APP_VERSION = "1.0.2"
+    const val APP_VERSION = "1.0.3"
+    const val DEFAULT_DAILY_RESET_MINUTE = 5 * 60
 }
 
 val NoiseMaxJson: Json = Json {
@@ -49,6 +50,9 @@ data class TvSettings(
     val pin: String = "",
     val deviceName: String = "Chromecast TV",
     val defaultRampSeconds: Int = 60,
+    val dailyResetEnabled: Boolean = true,
+    val dailyResetMinute: Int = Constants.DEFAULT_DAILY_RESET_MINUTE,
+    val dailyResetInstant: Boolean = true,
 )
 
 @Serializable

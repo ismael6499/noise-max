@@ -19,7 +19,7 @@ Changing Android's system volume slider immediately pops up the TV volume bar an
 - **Multi-Chromecast & Live Sync**: Save multiple Chromecasts/Android TVs, switch in 1 tap via the top quick-switcher chips, automatically reconnect to the last configured TV, and stay synchronized live via Server-Sent Events (`/api/events`) with per-TV snapshot caching and transient-drop grace hysteresis.
 - **Imperceptible Smooth Ramps**: Fade changes gradually over `30s`, `60s`, `2 min`, or `5 min` using an ease-in-out cosine curve.
 - **Automatic Bluetooth / Headphone Bypass**: Detects connected Bluetooth headphones, BLE headsets, or wired headsets via `AudioDeviceCallback`, dropping attenuation to `0 dB` immediately and smoothly restoring when returning to TV/HDMI.
-- **Scheduled Rules**: Create time windows (including overnight ranges like `23:00–08:00`) with custom dB targets and fade durations.
+- **Scheduled Rules & Daily 05:00 AM Auto-Reset**: Create time windows (including overnight ranges like `23:00–08:00`) with custom dB targets and fade durations, plus a configurable **Daily Auto-Reset** (enabled by default at `05:00 AM`, instant) that restores `100%` normal volume once per day—even on boot if the Chromecast was turned off overnight and powered on after 5 AM.
 - **Bilingual UI (EN / ES)**: Full English and Spanish localization verified via automated i18n key-parity checks.
 
 ## Architecture
@@ -66,11 +66,11 @@ node scripts/audit-i18n.js
 ## Chromecast Setup & Audio Tip
 
 1. **One-time installation (no permanent ADB required)**:
-   - Either enable **USB/Wireless debugging** temporarily on your Chromecast (`Settings → System → About` → click **Android TV OS build** 7 times) and run `adb install -r NoiseMax-TV-v1.0.2.apk`, **or** transfer the APK using *Send Files to TV* without enabling ADB at all.
+   - Either enable **USB/Wireless debugging** temporarily on your Chromecast (`Settings → System → About` → click **Android TV OS build** 7 times) and run `adb install -r NoiseMax-TV-v1.0.3.apk`, **or** transfer the APK using *Send Files to TV* without enabling ADB at all.
    - **Once installed, you can turn Wi-Fi ADB debugging OFF permanently.** NoiseMax runs natively on the Chromecast and communicates over regular local Wi-Fi.
 2. Open **Audio Sync** once on the TV to start the background service (it auto-starts on future reboots).
 3. **Important PCM / Stereo Tip**: In **Google TV Settings → Display & Sound → Advanced sound settings → Format selection**, set Surround Sound to **Never** (Stereo / PCM). Apps that output raw Dolby Digital / AC3 bitstream passthrough bypass Android's mixer DSP until PCM output is selected.
-4. Install `NoiseMax-Mobile-v1.0.2.apk` on your Android phone on the same Wi-Fi network—it discovers your Chromecasts automatically via mDNS and remembers the last one you configured.
+4. Install `NoiseMax-Mobile-v1.0.3.apk` on your Android phone on the same Wi-Fi network—it discovers your Chromecasts automatically via mDNS and remembers the last one you configured.
 
 ## License
 

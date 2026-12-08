@@ -106,6 +106,12 @@
     <string name="settings_pin_label">TV Access PIN (optional)</string>
     <string name="settings_pin_hint">Leave blank to disable</string>
     <string name="settings_device_name_label">TV Name</string>
+    <string name="settings_daily_reset_section">Daily Auto-Reset</string>
+    <string name="settings_daily_reset_enabled">Reset to normal volume daily</string>
+    <string name="settings_daily_reset_enabled_desc">Restores 100% volume once a day (and on boot after that time)</string>
+    <string name="settings_daily_reset_time">Reset Time</string>
+    <string name="settings_daily_reset_instant">Instant Reset (No Fade)</string>
+    <string name="settings_daily_reset_instant_desc">Jump directly to normal volume instead of fading slowly</string>
     <string name="settings_save">Save Settings</string>
     <string name="settings_saved_msg">Settings saved to TV</string>
 
